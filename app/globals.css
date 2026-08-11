@@ -1,0 +1,71 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 8px);
+}
+
+:root {
+  color-scheme: light;
+  /* Editorial monochrome palette */
+  --background: oklch(0.925 0.002 90);      /* warm light gray */
+  --foreground: oklch(0.16 0 0);            /* near black */
+  --card: oklch(0.965 0.001 90);            /* off white card */
+  --card-foreground: oklch(0.16 0 0);
+  --muted: oklch(0.88 0.002 90);
+  --muted-foreground: oklch(0.44 0 0);      /* mid gray */
+  --accent: oklch(0.16 0 0);                /* black accent */
+  --accent-foreground: oklch(0.97 0 0);
+  --border: oklch(0.83 0.002 90);
+  --primary: oklch(0.16 0 0);
+  --primary-foreground: oklch(0.97 0 0);
+  --ring: oklch(0.16 0 0);
+  --radius: 0.5rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  ::selection {
+    background: var(--foreground);
+    color: var(--background);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+  .grayscale-img {
+    filter: grayscale(100%) contrast(1.05);
+  }
+}
